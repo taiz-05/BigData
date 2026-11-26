@@ -1,0 +1,6 @@
+pyspark==3.5.4
+delta-spark==3.3.0
+faker==33.3.1
+pandas==2.2.3
+pyarrow==18.1.0
+matplotlib==3.10.0

@@ -1,0 +1,101 @@
+{
+  "timestamp": "2026-11-20 23:28:20",
+  "csv_file": "D:\\BigData\\data\\raw\\transactions.csv",
+  "total_rows": 100000,
+  "file_size_mb": 11.23,
+  "results": [
+    {
+      "scale": 10000,
+      "pandas": {
+        "engine": "pandas",
+        "load_time": 0.034,
+        "rows_loaded": 10000,
+        "dedup_time": 0.0169,
+        "rows_after_dedup": 9992,
+        "filter_time": 0.0039,
+        "rows_after_filter": 9866,
+        "normalize_time": 0.0186,
+        "agg_time": 0.0208,
+        "unique_users": 8955,
+        "total_time": 0.0942,
+        "memory_mb": 1.45
+      },
+      "spark": {
+        "engine": "pyspark",
+        "load_time": 4.1985,
+        "rows_loaded": 10000,
+        "dedup_time": 0.3504,
+        "rows_after_dedup": 9992,
+        "filter_time": 0.3448,
+        "rows_after_filter": 9866,
+        "normalize_time": 0.2329,
+        "agg_time": 0.4543,
+        "unique_users": 8955,
+        "total_time": 5.5809
+      },
+      "speedup": "0.02x"
+    },
+    {
+      "scale": 50000,
+      "pandas": {
+        "engine": "pandas",
+        "load_time": 0.0725,
+        "rows_loaded": 50000,
+        "dedup_time": 0.0442,
+        "rows_after_dedup": 49877,
+        "filter_time": 0.0335,
+        "rows_after_filter": 49187,
+        "normalize_time": 0.0367,
+        "agg_time": 0.0335,
+        "unique_users": 31480,
+        "total_time": 0.2204,
+        "memory_mb": 7.24
+      },
+      "spark": {
+        "engine": "pyspark",
+        "load_time": 0.8098,
+        "rows_loaded": 50000,
+        "dedup_time": 0.1252,
+        "rows_after_dedup": 49877,
+        "filter_time": 0.1573,
+        "rows_after_filter": 49187,
+        "normalize_time": 0.1496,
+        "agg_time": 0.1707,
+        "unique_users": 31480,
+        "total_time": 1.4126
+      },
+      "speedup": "0.16x"
+    },
+    {
+      "scale": 100000,
+      "pandas": {
+        "engine": "pandas",
+        "load_time": 0.0367,
+        "rows_loaded": 100000,
+        "dedup_time": 0.0424,
+        "rows_after_dedup": 99612,
+        "filter_time": 0.0241,
+        "rows_after_filter": 98231,
+        "normalize_time": 0.0641,
+        "agg_time": 0.0222,
+        "unique_users": 43068,
+        "total_time": 0.1895,
+        "memory_mb": 14.45
+      },
+      "spark": {
+        "engine": "pyspark",
+        "load_time": 0.6601,
+        "rows_loaded": 100000,
+        "dedup_time": 0.3131,
+        "rows_after_dedup": 99612,
+        "filter_time": 0.3401,
+        "rows_after_filter": 98231,
+        "normalize_time": 0.268,
+        "agg_time": 0.5774,
+        "unique_users": 43068,
+        "total_time": 2.1587
+      },
+      "speedup": "0.09x"
+    }
+  ]
+}

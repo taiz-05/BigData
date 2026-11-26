@@ -1,0 +1,438 @@
+{
+  "report_metadata": {
+    "generated_at": "2026-11-20T23:11:59.120352",
+    "project": "BigData E-commerce Pipeline",
+    "version": "1.0.0"
+  },
+  "data_quality_before": {
+    "transactions": {
+      "total_rows": 100000,
+      "total_columns": 10,
+      "null_counts": {
+        "transaction_id": 0,
+        "user_id": 0,
+        "product_id": 0,
+        "quantity": 0,
+        "unit_price": 0,
+        "total_amount": 0,
+        "payment_method": 0,
+        "transaction_date": 0,
+        "status": 0,
+        "shipping_address": 0
+      },
+      "total_nulls": 0,
+      "null_percentage": 0.0,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "transaction_id": "string",
+        "user_id": "int",
+        "product_id": "int",
+        "quantity": "int",
+        "unit_price": "double",
+        "total_amount": "double",
+        "payment_method": "string",
+        "transaction_date": "string",
+        "status": "string",
+        "shipping_address": "string"
+      }
+    },
+    "products": {
+      "total_rows": 10000,
+      "total_columns": 9,
+      "null_counts": {
+        "brand": 491,
+        "category": 0,
+        "created_date": 0,
+        "price": 0,
+        "product_id": 0,
+        "product_name": 0,
+        "rating": 0,
+        "stock_quantity": 0,
+        "weight_kg": 319
+      },
+      "total_nulls": 810,
+      "null_percentage": 0.9,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "brand": "string",
+        "category": "string",
+        "created_date": "string",
+        "price": "double",
+        "product_id": "bigint",
+        "product_name": "string",
+        "rating": "double",
+        "stock_quantity": "bigint",
+        "weight_kg": "double"
+      }
+    },
+    "user_events": {
+      "total_rows": 200000,
+      "total_columns": 8,
+      "null_counts": {
+        "event_id": 0,
+        "user_id": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "source_channel": 0,
+        "device": 0,
+        "event_timestamp": 0,
+        "session_id": 0
+      },
+      "total_nulls": 0,
+      "null_percentage": 0.0,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "event_id": "string",
+        "user_id": "int",
+        "event_type": "string",
+        "product_id": "int",
+        "source_channel": "string",
+        "device": "string",
+        "event_timestamp": "string",
+        "session_id": "string"
+      }
+    },
+    "reviews": {
+      "total_rows": 100000,
+      "total_columns": 7,
+      "null_counts": {
+        "review_id": 0,
+        "user_id": 0,
+        "product_id": 0,
+        "rating": 0,
+        "review_text": 0,
+        "review_date": 0,
+        "helpful_votes": 0
+      },
+      "total_nulls": 0,
+      "null_percentage": 0.0,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "review_id": "string",
+        "user_id": "bigint",
+        "product_id": "bigint",
+        "rating": "bigint",
+        "review_text": "string",
+        "review_date": "string",
+        "helpful_votes": "bigint"
+      }
+    }
+  },
+  "data_quality_after": {
+    "transactions": {
+      "total_rows": 98231,
+      "total_columns": 10,
+      "null_counts": {
+        "transaction_id": 0,
+        "user_id": 0,
+        "product_id": 0,
+        "quantity": 0,
+        "unit_price": 0,
+        "total_amount": 0,
+        "payment_method": 0,
+        "transaction_date": 0,
+        "status": 0,
+        "shipping_address": 0
+      },
+      "total_nulls": 0,
+      "null_percentage": 0.0,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "transaction_id": "string",
+        "user_id": "int",
+        "product_id": "int",
+        "quantity": "int",
+        "unit_price": "double",
+        "total_amount": "double",
+        "payment_method": "string",
+        "transaction_date": "string",
+        "status": "string",
+        "shipping_address": "string"
+      }
+    },
+    "products": {
+      "total_rows": 10000,
+      "total_columns": 9,
+      "null_counts": {
+        "brand": 0,
+        "category": 0,
+        "created_date": 0,
+        "price": 0,
+        "product_id": 0,
+        "product_name": 0,
+        "rating": 0,
+        "stock_quantity": 0,
+        "weight_kg": 0
+      },
+      "total_nulls": 0,
+      "null_percentage": 0.0,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "brand": "string",
+        "category": "string",
+        "created_date": "string",
+        "price": "double",
+        "product_id": "bigint",
+        "product_name": "string",
+        "rating": "double",
+        "stock_quantity": "bigint",
+        "weight_kg": "double"
+      }
+    },
+    "user_events": {
+      "total_rows": 200000,
+      "total_columns": 8,
+      "null_counts": {
+        "event_id": 0,
+        "user_id": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "source_channel": 0,
+        "device": 0,
+        "event_timestamp": 0,
+        "session_id": 0
+      },
+      "total_nulls": 0,
+      "null_percentage": 0.0,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "event_id": "string",
+        "user_id": "int",
+        "event_type": "string",
+        "product_id": "int",
+        "source_channel": "string",
+        "device": "string",
+        "event_timestamp": "string",
+        "session_id": "string"
+      }
+    },
+    "reviews": {
+      "total_rows": 100000,
+      "total_columns": 7,
+      "null_counts": {
+        "review_id": 0,
+        "user_id": 0,
+        "product_id": 0,
+        "rating": 0,
+        "review_text": 0,
+        "review_date": 0,
+        "helpful_votes": 0
+      },
+      "total_nulls": 0,
+      "null_percentage": 0.0,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "review_id": "string",
+        "user_id": "bigint",
+        "product_id": "bigint",
+        "rating": "bigint",
+        "review_text": "string",
+        "review_date": "string",
+        "helpful_votes": "bigint"
+      }
+    },
+    "user_profiles": {
+      "total_rows": 43068,
+      "total_columns": 10,
+      "null_counts": {
+        "user_id": 0,
+        "total_orders": 0,
+        "total_spent": 0,
+        "avg_order_value": 0,
+        "unique_products_bought": 0,
+        "first_order_date": 0,
+        "last_order_date": 0,
+        "days_since_last_order": 0,
+        "favorite_category": 289,
+        "favorite_payment_method": 0
+      },
+      "total_nulls": 289,
+      "null_percentage": 0.07,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "user_id": "int",
+        "total_orders": "bigint",
+        "total_spent": "decimal(22,2)",
+        "avg_order_value": "decimal(13,2)",
+        "unique_products_bought": "bigint",
+        "first_order_date": "timestamp",
+        "last_order_date": "timestamp",
+        "days_since_last_order": "int",
+        "favorite_category": "string",
+        "favorite_payment_method": "string"
+      }
+    },
+    "product_summary": {
+      "total_rows": 11665,
+      "total_columns": 10,
+      "null_counts": {
+        "product_id": 0,
+        "product_name": 1665,
+        "category": 1665,
+        "brand": 1665,
+        "order_count": 0,
+        "total_revenue": 0,
+        "avg_unit_price": 0,
+        "total_sold": 0,
+        "unique_buyers": 0,
+        "avg_rating": 1667
+      },
+      "total_nulls": 6662,
+      "null_percentage": 5.71,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "product_id": "string",
+        "product_name": "string",
+        "category": "string",
+        "brand": "string",
+        "order_count": "bigint",
+        "total_revenue": "decimal(22,2)",
+        "avg_unit_price": "decimal(11,2)",
+        "total_sold": "bigint",
+        "unique_buyers": "bigint",
+        "avg_rating": "double"
+      }
+    },
+    "daily_summary": {
+      "total_rows": 515,
+      "total_columns": 9,
+      "null_counts": {
+        "date": 0,
+        "peak_hour": 0,
+        "day_of_week": 0,
+        "month": 0,
+        "order_count": 0,
+        "total_revenue": 0,
+        "avg_order_value": 0,
+        "unique_users": 0,
+        "unique_products": 0
+      },
+      "total_nulls": 0,
+      "null_percentage": 0.0,
+      "duplicate_count": 0,
+      "duplicate_percentage": 0.0,
+      "data_types": {
+        "date": "date",
+        "peak_hour": "int",
+        "day_of_week": "int",
+        "month": "int",
+        "order_count": "bigint",
+        "total_revenue": "decimal(22,2)",
+        "avg_order_value": "decimal(13,2)",
+        "unique_users": "bigint",
+        "unique_products": "bigint"
+      }
+    }
+  },
+  "improvement": {
+    "transactions": {
+      "null_reduction_percent": 0,
+      "duplicate_reduction_percent": 0,
+      "rows_removed": 1769,
+      "rows_removed_percent": 1.77
+    },
+    "products": {
+      "null_reduction_percent": 100.0,
+      "duplicate_reduction_percent": 0,
+      "rows_removed": 0,
+      "rows_removed_percent": 0.0
+    },
+    "user_events": {
+      "null_reduction_percent": 0,
+      "duplicate_reduction_percent": 0,
+      "rows_removed": 0,
+      "rows_removed_percent": 0.0
+    },
+    "reviews": {
+      "null_reduction_percent": 0,
+      "duplicate_reduction_percent": 0,
+      "rows_removed": 0,
+      "rows_removed_percent": 0.0
+    }
+  },
+  "processing_time": {
+    "1_spark_init": 5.55,
+    "2_profiling": 14.17,
+    "3_cleaning": 16.0,
+    "4_normalization": 5.51,
+    "5_enrichment": 11.0,
+    "6_aggregation": 18.39,
+    "total": 227.02
+  },
+  "total_records_processed": 410000,
+  "records_removed": {
+    "transactions": {
+      "rows_before": 100000,
+      "rows_after": 98231,
+      "total_removed": 1769,
+      "removal_details": {
+        "negative_price": 843,
+        "zero_or_negative_quantity": 538,
+        "future_dates": 0
+      }
+    },
+    "products": {
+      "rows_before": 10000,
+      "rows_after": 10000,
+      "total_removed": 0,
+      "removal_details": {
+        "non_positive_price": 0
+      }
+    },
+    "user_events": {
+      "rows_before": 200000,
+      "rows_after": 200000,
+      "total_removed": 0,
+      "removal_details": {
+        "invalid_event_type": 0
+      }
+    },
+    "reviews": {
+      "rows_before": 100000,
+      "rows_after": 100000,
+      "total_removed": 0,
+      "removal_details": {
+        "invalid_rating": 0
+      }
+    }
+  },
+  "cleaning_details": {},
+  "total_records_removed": 1769,
+  "removal_rate_percent": 0.43,
+  "pipeline_info": {
+    "scale": "small",
+    "start_time": "2026-11-20 23:11:59",
+    "total_time_seconds": 156.4,
+    "spark_master": "local[*]",
+    "spark_version": "4.2.0"
+  },
+  "enrichment_report": {
+    "transactions_before": 98231,
+    "columns_before": 10,
+    "products_joined": true,
+    "products_match_rate": 97.94667671101791,
+    "events_joined": true,
+    "ratings_joined": true,
+    "transactions_after": 98231,
+    "columns_after": 17,
+    "new_columns": 7
+  },
+  "anomalies_before": {
+    "transactions": {
+      "negative_price": 848,
+      "zero_quantity": 1080,
+      "future_dates": 0,
+      "null_product_id": 0
+    }
+  }
+}
