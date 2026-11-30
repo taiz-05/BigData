@@ -22,11 +22,10 @@
 
 | STT | Họ và Tên | Mã sinh viên | Vai trò đảm nhiệm | Nhiệm vụ chi tiết | Tỉ lệ đóng góp |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| 1 | **Trần Quốc Huy** | 22020001 | Trưởng nhóm / Data Architect | Thiết kế kiến trúc tổng thể, xây dựng pipeline điều phối (`pipeline.py`), viết báo cáo kỹ thuật | 100% |
-| 2 | **Nguyễn Văn An** | 22020002 | Data Engineer 1 | Xây dựng module sinh dữ liệu giả lập (`generate_data.py`) và module kiểm định chất lượng dữ liệu (`data_profiler.py`) | 100% |
-| 3 | **Lê Thị Mai** | 22020003 | Data Engineer 2 | Xây dựng module làm sạch dữ liệu (`cleaner.py`) và module chuẩn hóa dữ liệu (`normalizer.py`) | 100% |
-| 4 | **Phạm Minh Đức** | 22020004 | Spark Specialist | Hiện thực hóa kỹ thuật Broadcast Join và Enrichment đa nguồn (`enricher.py`), tối ưu hóa shuffle partition | 100% |
-| 5 | **Hoàng Anh Tuấn** | 22020005 | Analytics & Benchmark Engineer | Xây dựng module tổng hợp (`aggregator.py`), thực hiện kịch bản benchmark Pandas vs Spark (`benchmark.py`) | 100% |
+| 1 | **Huỳnh Tuấn Tài** | 3123411261 | Nhóm trưởng / Data Architect & Pipeline Lead | Thiết kế kiến trúc tổng thể, xây dựng pipeline điều phối (`pipeline.py`), viết báo cáo kỹ thuật | 100% |
+| 2 | **Hoàng Thái Thanh** | 3123411267 | Data Engineer 1 | Xây dựng module sinh dữ liệu giả lập (`generate_data.py`) và module kiểm định chất lượng dữ liệu (`data_profiler.py`) | 100% |
+| 3 | **Lê Nguyễn Phú Hải** | 3123411080 | Data Engineer 2 | Xây dựng module làm sạch dữ liệu (`cleaner.py`) và module chuẩn hóa dữ liệu (`normalizer.py`) | 100% |
+| 4 | **Nguyễn Đăng Khoa** | 3123411157 | Spark & Analytics Engineer | Hiện thực hóa kỹ thuật Broadcast Join & Enrichment (`enricher.py`), module tổng hợp (`aggregator.py`), benchmark (`benchmark.py`) | 100% |
 
 ---
 

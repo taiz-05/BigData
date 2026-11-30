@@ -1,12 +1,12 @@
 {
   "report_metadata": {
-    "generated_at": "2026-11-20T23:11:59.120352",
+    "generated_at": "2026-11-30T18:48:38.770147",
     "project": "BigData E-commerce Pipeline",
     "version": "1.0.0"
   },
   "data_quality_before": {
     "transactions": {
-      "total_rows": 100000,
+      "total_rows": 500000,
       "total_columns": 10,
       "null_counts": {
         "transaction_id": 0,
@@ -41,7 +41,7 @@
       "total_rows": 10000,
       "total_columns": 9,
       "null_counts": {
-        "brand": 491,
+        "brand": 512,
         "category": 0,
         "created_date": 0,
         "price": 0,
@@ -49,10 +49,10 @@
         "product_name": 0,
         "rating": 0,
         "stock_quantity": 0,
-        "weight_kg": 319
+        "weight_kg": 285
       },
-      "total_nulls": 810,
-      "null_percentage": 0.9,
+      "total_nulls": 797,
+      "null_percentage": 0.89,
       "duplicate_count": 0,
       "duplicate_percentage": 0.0,
       "data_types": {
@@ -124,7 +124,7 @@
   },
   "data_quality_after": {
     "transactions": {
-      "total_rows": 98231,
+      "total_rows": 491492,
       "total_columns": 10,
       "null_counts": {
         "transaction_id": 0,
@@ -240,7 +240,7 @@
       }
     },
     "user_profiles": {
-      "total_rows": 43068,
+      "total_rows": 49998,
       "total_columns": 10,
       "null_counts": {
         "user_id": 0,
@@ -251,11 +251,11 @@
         "first_order_date": 0,
         "last_order_date": 0,
         "days_since_last_order": 0,
-        "favorite_category": 289,
+        "favorite_category": 0,
         "favorite_payment_method": 0
       },
-      "total_nulls": 289,
-      "null_percentage": 0.07,
+      "total_nulls": 0,
+      "null_percentage": 0.0,
       "duplicate_count": 0,
       "duplicate_percentage": 0.0,
       "data_types": {
@@ -272,22 +272,22 @@
       }
     },
     "product_summary": {
-      "total_rows": 11665,
+      "total_rows": 14290,
       "total_columns": 10,
       "null_counts": {
         "product_id": 0,
-        "product_name": 1665,
-        "category": 1665,
-        "brand": 1665,
+        "product_name": 4290,
+        "category": 4290,
+        "brand": 4290,
         "order_count": 0,
         "total_revenue": 0,
         "avg_unit_price": 0,
         "total_sold": 0,
         "unique_buyers": 0,
-        "avg_rating": 1667
+        "avg_rating": 4290
       },
-      "total_nulls": 6662,
-      "null_percentage": 5.71,
+      "total_nulls": 17160,
+      "null_percentage": 12.01,
       "duplicate_count": 0,
       "duplicate_percentage": 0.0,
       "data_types": {
@@ -304,7 +304,7 @@
       }
     },
     "daily_summary": {
-      "total_rows": 515,
+      "total_rows": 791,
       "total_columns": 9,
       "null_counts": {
         "date": 0,
@@ -338,8 +338,8 @@
     "transactions": {
       "null_reduction_percent": 0,
       "duplicate_reduction_percent": 0,
-      "rows_removed": 1769,
-      "rows_removed_percent": 1.77
+      "rows_removed": 8508,
+      "rows_removed_percent": 1.7
     },
     "products": {
       "null_reduction_percent": 100.0,
@@ -361,23 +361,23 @@
     }
   },
   "processing_time": {
-    "1_spark_init": 5.55,
-    "2_profiling": 14.17,
-    "3_cleaning": 16.0,
-    "4_normalization": 5.51,
-    "5_enrichment": 11.0,
-    "6_aggregation": 18.39,
-    "total": 227.02
+    "1_spark_init": 6.75,
+    "2_profiling": 18.66,
+    "3_cleaning": 23.35,
+    "4_normalization": 7.34,
+    "5_enrichment": 18.59,
+    "6_aggregation": 30.12,
+    "total": 355.5
   },
-  "total_records_processed": 410000,
+  "total_records_processed": 810000,
   "records_removed": {
     "transactions": {
-      "rows_before": 100000,
-      "rows_after": 98231,
-      "total_removed": 1769,
+      "rows_before": 500000,
+      "rows_after": 491492,
+      "total_removed": 8508,
       "removal_details": {
-        "negative_price": 843,
-        "zero_or_negative_quantity": 538,
+        "negative_price": 4028,
+        "zero_or_negative_quantity": 2578,
         "future_dates": 0
       }
     },
@@ -407,30 +407,30 @@
     }
   },
   "cleaning_details": {},
-  "total_records_removed": 1769,
-  "removal_rate_percent": 0.43,
+  "total_records_removed": 8508,
+  "removal_rate_percent": 1.05,
   "pipeline_info": {
     "scale": "small",
-    "start_time": "2026-11-20 23:11:59",
-    "total_time_seconds": 156.4,
+    "start_time": "2026-11-30 18:48:38",
+    "total_time_seconds": 250.69,
     "spark_master": "local[*]",
     "spark_version": "4.2.0"
   },
   "enrichment_report": {
-    "transactions_before": 98231,
+    "transactions_before": 491492,
     "columns_before": 10,
     "products_joined": true,
-    "products_match_rate": 97.94667671101791,
+    "products_match_rate": 97.99203242372205,
     "events_joined": true,
     "ratings_joined": true,
-    "transactions_after": 98231,
+    "transactions_after": 491492,
     "columns_after": 17,
     "new_columns": 7
   },
   "anomalies_before": {
     "transactions": {
-      "negative_price": 848,
-      "zero_quantity": 1080,
+      "negative_price": 4044,
+      "zero_quantity": 5206,
       "future_dates": 0,
       "null_product_id": 0
     }

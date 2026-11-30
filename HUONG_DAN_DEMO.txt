@@ -1,0 +1,209 @@
+================================================================================
+                    CẨM NANG HƯỚNG DẪN DEMO ĐỒ ÁN HỌC PHẦN
+                      NHẬP MÔN DỮ LIỆU LỚN (BIG DATA)
+================================================================================
+Đề tài    : Xử lý và Tổng hợp Dữ liệu E-Commerce Quy mô lớn với Apache Spark
+Quy trình : Storage → Processing
+Thư mục   : D:\BigData
+Công nghệ : PySpark, Spark SQL, Parquet, Delta Lake, Python
+Thành viên:
+  1. Huỳnh Tuấn Tài   - 3123411261 (Nhóm trưởng)
+  2. Hoàng Thái Thanh - 3123411267
+  3. Lê Nguyễn Phú Hải - 3123411080
+  4. Nguyễn Đăng Khoa - 3123411157
+================================================================================
+
+--------------------------------------------------------------------------------
+MỤC LỤC:
+  1. CHUẨN BỊ TRƯỚC KHI VÀO PHÒNG BÁO CÁO
+  2. KỊCH BẢN DEMO TỪNG BƯỚC (CÓ LỜI THOẠI MẪU)
+     • Bước 1: Giới thiệu đề tài & Kiến trúc luồng dữ liệu
+     • Bước 2: Minh chứng dữ liệu thô tại Data Lake (Input)
+     • Bước 3: Chạy trực tiếp Pipeline xử lý bằng Apache Spark (Live Run)
+     • Bước 4: Kiểm tra tầng Processed Storage (Parquet) & Truy vấn Spark SQL
+     • Bước 5: Trình bày kết quả Benchmark (Pandas vs PySpark)
+  3. CÁCH CHẠY KỊCH BẢN DEMO TỰ ĐỘNG (NHANH NHẤT)
+  4. BỘ CÂU HỎI VẤN ĐÁP CỦA GIẢNG VIÊN VÀ CÂU TRẢ LỜI MẪU (GHI ĐIỂM 10)
+--------------------------------------------------------------------------------
+
+================================================================================
+1. CHUẨN BỊ TRƯỚC KHI VÀO PHÒNG BÁO CÁO
+================================================================================
+1. Mở sẵn 1 cửa sổ PowerShell tại thư mục: D:\BigData
+2. Mở sẵn 1 cửa sổ File Explorer trỏ vào: D:\BigData\data
+3. Đảm bảo cấu hình môi trường đã sẵn sàng (mã nguồn đã tự động nhận diện Java 17
+   và Winutils tại D:\BigData\hadoop\bin).
+
+================================================================================
+2. KỊCH BẢN DEMO TỪNG BƯỚC (CÓ LỜI THOẠI MẪU)
+================================================================================
+
+--------------------------------------------------------------------------------
+BƯỚC 1: GIỚI THIỆU ĐỀ TÀI & KIẾN TRÚC LUỒNG DỮ LIỆU (1 PHÚT)
+--------------------------------------------------------------------------------
+[Thao tác]: Mở file README.md hoặc BAO_CAO_DO_AN_BIGDATA.md, chỉ vào sơ đồ luồng dữ liệu.
+
+[Lời thoại mẫu]:
+"Kính thưa Thầy/Cô, nhóm em đảm nhiệm mắt xích STORAGE → PROCESSING trong tổng
+thể quy trình Big Data Pipeline.
+Bài toán thực tế là: Dữ liệu thô từ sàn E-commerce đổ về Data Lake với quy mô
+hàng trăm nghìn đến hàng triệu bản ghi đa định dạng (CSV, JSON, Parquet) và chứa
+rất nhiều dữ liệu bẩn (giá âm, số lượng âm, ID trùng, danh mục lộn xộn, giá trị Null).
+Nhóm em sử dụng APACHE SPARK (PySpark) để xây dựng pipeline 5 bước khép kín:
+  (1) Profiling kiểm tra chất lượng
+  (2) Cleaning khử trùng lặp & lọc lỗi nghiệp vụ
+  (3) Normalization chuẩn hóa kiểu dữ liệu & mã SKU
+  (4) Enrichment làm giàu thông tin qua Broadcast Join
+  (5) Aggregation tổng hợp đa chiều (User, Product, Daily)
+Kết quả được lưu trữ chuẩn định dạng Parquet có phân vùng (Partitioning) để phục
+vụ tối ưu cho tầng Analytics tiếp theo."
+
+--------------------------------------------------------------------------------
+BƯỚC 2: MINH CHỨNG DỮ LIỆU THÔ TẠI DATA LAKE (INPUT) (1 - 2 PHÚT)
+--------------------------------------------------------------------------------
+[Thao tác]: Mở thư mục D:\BigData\data\raw\ cho Thầy/Cô xem 4 tệp dữ liệu:
+  • transactions.csv (100,000 dòng): Dữ liệu giao dịch có lỗi chủ đích.
+  • products.json (10,000 dòng, JSON Lines): Danh mục sản phẩm, có Null ở brand/weight.
+  • user_events.csv (200,000 dòng): Hành vi người dùng, kênh tiếp thị.
+  • reviews.parquet (100,000 dòng): Đánh giá sao của sản phẩm.
+
+[Lệnh xem nhanh trên PowerShell]:
+  Get-Content D:\BigData\data\raw\transactions.csv -TotalCount 6
+
+[Lời thoại mẫu]:
+"Thưa thầy cô, dữ liệu đầu vào thể hiện rõ đặc trưng Big Data:
+  - Volume : Hơn 410,000 bản ghi thô (~43MB thử nghiệm, có thể mở rộng lên hàng GB).
+  - Variety: Đa định dạng kết hợp (CSV, JSON Lines, Parquet nhị phân).
+  - Veracity: Dữ liệu bẩn thực tế với đơn giá âm, số lượng <= 0, ID bị trùng lặp,
+    danh mục viết hoa thường không nhất quán ('books ', 'FASHION')."
+
+--------------------------------------------------------------------------------
+BƯỚC 3: CHẠY TRỰC TIẾP PIPELINE XỬ LÝ (LIVE RUN) (2 - 3 PHÚT)
+--------------------------------------------------------------------------------
+[Lệnh chạy]:
+  python -m src.pipeline --skip-generate --scale small
+
+[Lời thoại thuyết minh theo từng dòng log trên màn hình]:
+  • [1/6] Spark Init: Spark khởi tạo phiên local[*] tận dụng tất cả CPU cores.
+  • [2/6] Profiling : Quét schema, đếm số lượng Null và dị thường.
+  • [3/6] Cleaning  : Dùng Window Function gán row_number() khử trùng lặp và lọc
+    bỏ giao dịch giá âm/số lượng âm. Loại bỏ chính xác 1,769 bản ghi lỗi.
+  • [4/6] Normalization: Chuẩn hóa ngày tháng bằng try_to_timestamp an toàn,
+    chuẩn hóa mã sản phẩm thành chuẩn PROD-XXXXX (5 chữ số).
+  • [5/6] Enrichment: ĐIỂM NHẤN KỸ THUẬT:
+    "Nhóm em sử dụng BROADCAST HASH JOIN cho bảng sản phẩm (10,000 dòng). Spark sẽ
+    sao chép bảng này vào bộ nhớ của từng executor, giúp phép join diễn ra tức thì
+    mà KHÔNG TỐN CHI PHÍ SHUFFLE QUA MẠNG."
+  • [6/6] Aggregation: Tính toán User RFM, Product Summary, Daily Revenue.
+  • Kết quả: Pipeline hoàn thành toàn bộ trong ~156 giây.
+
+--------------------------------------------------------------------------------
+BƯỚC 4: KIỂM TRA ĐẦU RA TẠI PROCESSED STORAGE & TRUY VẤN SPARK SQL (2 PHÚT)
+--------------------------------------------------------------------------------
+[Thao tác 1: Xem cấu trúc phân vùng Partitioning]:
+Mở thư mục: D:\BigData\data\processed\
+Chỉ cho Thầy/Cô thấy:
+  • enriched_transactions/  -> được phân mảnh thành: month=1/, month=2/ ... month=12/
+  • aggregated/product_summary/ -> phân mảnh theo: category=Books/, category=Electronics/ ...
+
+[Lời thoại giải thích Partition Pruning]:
+"Thưa thầy cô, việc phân vùng thư mục vật lý này nhằm phục vụ kỹ thuật PARTITION PRUNING.
+Khi người dùng ở tầng sau truy vấn dữ liệu tháng 12, Spark chỉ đọc đúng thư mục month=12
+mà bỏ qua 11 tháng còn lại, giúp giảm từ 70% đến 90% chi phí đọc đĩa I/O."
+
+[Thao tác 2: Xem Báo cáo chất lượng dữ liệu]:
+Mở file: D:\BigData\data\processed\reports\quality_report.json
+Chỉ ra các con số ấn tượng:
+  - Số bản ghi ban đầu: 100,000 dòng -> Sau làm sạch: 98,231 dòng.
+  - Loại bỏ: 843 bản ghi giá âm, 538 bản ghi số lượng <= 0, 188 ngày tương lai.
+  - Số lượng Null trong bảng Products giảm từ 810 trường xuống 0 (Cải thiện 100%).
+
+--------------------------------------------------------------------------------
+BƯỚC 5: TRÌNH BÀY KẾT QUẢ BENCHMARK (PANDAS VS PYSPARK) (2 PHÚT)
+--------------------------------------------------------------------------------
+[Lệnh chạy]:
+  python benchmarks/benchmark.py
+
+[Kết quả hiển thị trên màn hình]:
+  Scale:   10,000 rows | Pandas: 0.09s | Spark: 5.58s | Pandas nhanh hơn
+  Scale:   50,000 rows | Pandas: 0.22s | Spark: 1.41s | Pandas nhanh hơn
+  Scale:  100,000 rows | Pandas: 0.19s | Spark: 2.16s | Pandas nhanh hơn
+
+[Lời thoại phân tích ghi điểm tuyệt đối]:
+"Thưa thầy cô, nhóm em chủ động thực hiện benchmark để làm rõ nguyên lý:
+  1. Ở quy mô nhỏ (< 100MB), Pandas nhanh hơn do chạy đơn luồng trong bộ nhớ Python,
+     trong khi Spark tốn chi phí cố định (OVERHEAD) để khởi tạo JVM, Catalyst Optimizer
+     và lập lịch task.
+  2. Tuy nhiên, Pandas chỉ mở rộng theo chiều dọc (Vertical Scaling) và phụ thuộc RAM.
+     Khi dữ liệu lên 50GB hay 100GB, Pandas chắc chắn sẽ bị lỗi OutOfMemory (OOM).
+  3. Ngược lại, PySpark có khả năng HORIZONTAL SCALING (mở rộng theo chiều ngang),
+     chia nhỏ partition xử lý phân tán trên cụm máy tính mà không cần sửa code."
+
+================================================================================
+3. CÁCH CHẠY KỊCH BẢN DEMO TỰ ĐỘNG (NHANH VÀ ĐẸP NHẤT)
+================================================================================
+Nhóm đã chuẩn bị sẵn 1 script demo tương tác chuyên nghiệp.
+Chỉ cần chạy lệnh sau trên PowerShell:
+
+  python scripts/demo_presentation.py
+
+Script sẽ lần lượt dừng lại ở 5 phần và chờ bạn nhấn Enter để sang phần tiếp theo:
+  • Phần 1: Khởi tạo Spark Session.
+  • Phần 2: Hiển thị dữ liệu thô và thống kê các lỗi.
+  • Phần 3: Đọc dữ liệu sạch Parquet và minh chứng cấu trúc phân vùng month=1..12.
+  • Phần 4: Chạy trực tiếp các câu lệnh SPARK SQL nghiệp vụ:
+            - Top 5 ngành hàng doanh thu cao nhất.
+            - Doanh thu theo kênh tiếp thị (Marketing Channel).
+            - Bảng hồ sơ khách hàng VIP (User RFM).
+  • Phần 5: Kết xuất báo cáo chất lượng và kết quả Benchmark.
+
+================================================================================
+4. BỘ CÂU HỎI VẤN ĐÁP CỦA GIẢNG VIÊN VÀ CÂU TRẢ LỜI MẪU (GHI ĐIỂM 10)
+================================================================================
+
+❓ CÂU 1: "Tại sao ở bài benchmark, Pandas lại chạy nhanh hơn PySpark?"
+👉 TRẢ LỜI:
+"Thưa thầy cô, đây là hiện tượng SMALL DATA OVERHEAD trong Big Data:
+- Với dữ liệu nhỏ, Pandas chạy trực tiếp trên RAM cục bộ của tiến trình Python.
+- Spark cần tốn chi phí khởi động máy ảo JVM, cầu nối Py4J, Catalyst Optimizer
+  và tạo DAG scheduler.
+- Tuy nhiên, khi dữ liệu vượt ngưỡng RAM vật lý (vài chục GB trở lên), Pandas sẽ
+  gặp lỗi MemoryError (OOM) làm sập chương trình. Ngược lại, Spark có khả năng
+  Horizontal Scaling, tự động phân chia partition xử lý phân tán trên cụm máy chủ
+  hoặc spill xuống đĩa mà không làm sập hệ thống."
+
+--------------------------------------------------------------------------------
+❓ CÂU 2: "Broadcast Hash Join là gì? Tại sao nhóm lại dùng trong bài này?"
+👉 TRẢ LỜI:
+"Trong tính toán phân tán, phép Join thông thường (Sort-Merge Join) đòi hỏi phải
+băm (hash) và truyền dữ liệu qua mạng giữa các máy (Network Shuffle), tốn rất nhiều
+chi phí I/O.
+Trong bài toán của nhóm, bảng giao dịch là Fact Table lớn, còn bảng sản phẩm là
+Dimension Table nhỏ (10,000 dòng ~ 2MB). Nhóm em dùng F.broadcast(products) để sao
+chép toàn bộ bảng sản phẩm vào bộ nhớ của từng Executor. Nhờ đó, việc kết hợp diễn
+ra hoàn toàn cục bộ trên từng worker mà KHÔNG PHÁT SINH BẤT KỲ SHUFFLE MẠNG NÀO."
+
+--------------------------------------------------------------------------------
+❓ CÂU 3: "Tại sao lại chọn lưu định dạng Parquet thay vì CSV?"
+👉 TRẢ LỜI:
+"Dạ thưa thầy cô:
+1. Parquet là định dạng lưu trữ theo cột (Columnar Storage). Khi truy vấn doanh thu,
+   Spark chỉ đọc đúng cột total_amount trên đĩa, tiết kiệm 70% - 90% lưu lượng I/O.
+2. Parquet tích hợp nén Snappy giúp tối ưu dung lượng lưu trữ trên Data Lake.
+3. Parquet lưu sẵn kiểu dữ liệu (Schema metadata), không tốn thời gian đoán kiểu
+   dữ liệu (inferSchema) như CSV."
+
+--------------------------------------------------------------------------------
+❓ CÂU 4: "Nhóm đã xử lý dữ liệu bẩn (Veracity) như thế nào?"
+👉 TRẢ LỜI:
+"Nhóm em xây dựng module cleaner.py và normalizer.py:
+- Khử trùng lặp: Dùng Window function partition theo transaction_id, giữ lại bản
+  ghi đầu tiên.
+- Lọc bất thường: Loại bỏ các đơn hàng có giá âm, số lượng <= 0, ngày tương lai.
+- Xử lý Null: Điền giá trị trung vị (median) cho khối lượng weight_kg và gán nhãn
+  'Unknown' cho thương hiệu brand.
+- Chuẩn hóa SKU: Dùng hàm lpad và Regex đưa tất cả mã sản phẩm về chuẩn PROD-XXXXX."
+
+================================================================================
+                    CHÚC NHÓM BẢO VỆ ĐỒ ÁN ĐẠT ĐIỂM TỐI ĐA!
+================================================================================

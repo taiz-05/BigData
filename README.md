@@ -4,6 +4,14 @@
 
 Đây là đồ án học phần **Nhập môn Dữ liệu lớn (Big Data)**, hiện thực hóa quy trình **Storage → Processing** trong tổng thể quy trình xử lý dữ liệu lớn (Big Data Pipeline).
 
+### Thành viên thực hiện:
+| STT | Họ và Tên | Mã sinh viên | Vai trò |
+| :---: | :--- | :---: | :--- |
+| 1 | **Huỳnh Tuấn Tài** | 3123411261 | Nhóm trưởng / Data Architect & Pipeline Lead |
+| 2 | **Hoàng Thái Thanh** | 3123411267 | Data Engineer 1 |
+| 3 | **Lê Nguyễn Phú Hải** | 3123411080 | Data Engineer 2 |
+| 4 | **Nguyễn Đăng Khoa** | 3123411157 | Spark & Analytics Engineer |
+
 Hệ thống nhận dữ liệu thương mại điện tử đa định dạng từ tầng Storage (Data Lake giả lập), thực hiện kiểm tra chất lượng (Data Profiling), làm sạch và khử trùng lặp (Cleaning & Deduplication), chuẩn hóa kiểu dữ liệu (Normalization & Type Casting), kết hợp làm giàu đa nguồn (Join & Enrichment) và tổng hợp nhiều chiều (Aggregation & Feature Engineering) sử dụng **Apache Spark / PySpark**.
 
 Dự án chứng minh tính ưu việt của kiến trúc xử lý phân tán đối với các đặc trưng của Big Data: **Volume** (hàng triệu bản ghi), **Variety** (kết hợp CSV, JSON Lines, Parquet) và **Veracity** (xử lý dữ liệu bẩn, lỗi nghiệp vụ, thiếu khuyết).
